@@ -1,4 +1,4 @@
-jugador_id,nombre,pais,anio_nacimiento,itf_id
+player_id,name,country,birth_year,itf_id
 01a06d06-ead2-7d98-9a5c-417203015f43,Juan Manuel La Serna,AR,2004,800552218
 01a06d06-ead3-7d43-9bb4-b49b3e58b019,Lorenzo Gagliardo,IT,2000,800652492
 01a06d06-ead4-7531-bd4b-67acc69f192c,Lucio Ratti,AR,2004,800556175

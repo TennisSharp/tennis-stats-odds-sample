@@ -25,11 +25,9 @@ Percentages are the share of each year's finished singles matches that have that
 
 | File | Contents |
 |---|---|
-| `partidos.csv`, `partidos.parquet` | 1,025 matches from 2025: match status, result, set-by-set score, closing odds for each player, fair probability and each player's serve and return statistics with their Dominance Ratio. |
-| `jugadores.csv`, `jugadores.parquet` | The 1,325 players in those matches: name, country, year of birth and ITF ID. |
+| `matches.csv`, `matches.parquet` | 1,025 matches from 2025: match status, result, set-by-set score, closing odds for each player, fair probability and each player's serve and return statistics with their Dominance Ratio. |
+| `players.csv`, `players.parquet` | The 1,325 players in those matches: name, country, year of birth and ITF ID. |
 | `DATA_DICTIONARY.md` | Every column, its unit, where the odds come from, how the fair probability and the Dominance Ratio are computed, and what an empty cell means. |
-
-Column names are in Spanish; `DATA_DICTIONARY.md` explains each one in English.
 
 | Tour | Matches | Categories |
 |---|---|---|
@@ -38,7 +36,7 @@ Column names are in Spanish; `DATA_DICTIONARY.md` explains each one in English.
 | ATP | 154 | Grand Slam, Masters 1000, ATP 500, ATP 250 |
 | WTA | 154 | Grand Slam, WTA 1000, WTA 500, WTA 250 |
 
-Matches were drawn at random: 1,000 completed matches, 20 retirements and 5 walkovers, marked in the `estado` column. Qualifying and main-draw matches are included; doubles are not.
+Matches were drawn at random: 1,000 completed matches, 20 retirements and 5 walkovers, marked in the `status` column. Qualifying and main-draw matches are included; doubles are not.
 
 **About the sample:** in ATP, WTA and Challenger almost every 2025 match has odds and statistics, and so does the sample. ITF is different. Among the 400 completed ITF matches in the sample, 50 have no odds (12.5 %) and 80 have no statistics (20 %), so you can see what such a match looks like. Even so, the sample is more complete than ITF as a whole: across all 2025 ITF matches, about 58 % have odds and about 46 % have statistics.
 
@@ -49,12 +47,12 @@ With pandas:
 ```python
 import pandas as pd
 
-matches = pd.read_parquet("partidos.parquet")   # or pd.read_csv("partidos.csv")
-players = pd.read_parquet("jugadores.parquet")
+matches = pd.read_parquet("matches.parquet")   # or pd.read_csv("matches.csv")
+players = pd.read_parquet("players.parquet")
 
-completed = matches[matches["estado"] == "terminado"]
-itf = completed[completed["circuito"] == "ITF"]
-print(itf[["fecha", "torneo", "cuota_cierre_j1", "prob_justa_j1", "j1_dr"]].head())
+completed = matches[matches["status"] == "completed"]
+itf = completed[completed["tour"] == "ITF"]
+print(itf[["date", "tournament", "p1_closing_odds", "p1_fair_prob", "p1_dr"]].head())
 ```
 
 With DuckDB:
@@ -63,13 +61,13 @@ With DuckDB:
 import duckdb
 
 duckdb.sql("""
-    SELECT circuito,
-           count(*)                         AS matches,
-           avg(j1_pct_ganados_resto)        AS avg_return_points_won_p1,
-           avg(prob_justa_j1)               AS avg_fair_prob_p1
-    FROM 'partidos.parquet'
-    WHERE estado = 'terminado'
-    GROUP BY circuito
+    SELECT tour,
+           count(*)               AS matches,
+           avg(p1_return_won_pct) AS avg_p1_return_points_won,
+           avg(p1_fair_prob)      AS avg_p1_fair_prob
+    FROM 'matches.parquet'
+    WHERE status = 'completed'
+    GROUP BY tour
     ORDER BY matches DESC
 """).show()
 ```
