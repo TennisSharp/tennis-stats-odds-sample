@@ -39,7 +39,7 @@ One row per match. Player 1 and player 2 follow the draw order; they do not say 
 | `torneo` | Short tournament name, usually the city: `Miami`, `Queen's Club`, `Antalya 32`. The four Grand Slams keep their name: `Australian Open`, `Roland Garros`, `Wimbledon`, `US Open`. A number after the city tells apart different weeks at the same venue. |
 | `torneo_nombre_completo` | Full tournament name as published by the source, with sponsor and country: `Miami Open presented by Itaú - Miami, FL, USA`. |
 | `categoria` | Tournament level: `atp-250`, `atp-500`, `atp-masters-1000`, `grand-slam`, `wta-250`, `wta-500`, `wta-1000`, `challenger`, or the ITF category (`M15`, `M25`, `W15`, `W35`, `W50`, `W75`, `W100`). |
-| `superficie` | Surface: `dura` (hard), `tierra` (clay) or `hierba` (grass). |
+| `superficie` | Surface: `dura` (hard), `tierra` (clay), `hierba` (grass) or `moqueta` (carpet). |
 | `fase` | Draw: `cuadro principal` (main draw) or `previa` (qualifying). |
 | `ronda` | Round: `Q1`–`Q3` in qualifying. In the main draw: `R128`, `R64`, `R32`, `R16`, `QF`, `SF`, `F`. |
 | `jugador_1_id`, `jugador_2_id` | Each player's TennisSharp ID. Player details are in `jugadores.csv`. |

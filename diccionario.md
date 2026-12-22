@@ -39,7 +39,7 @@ Una fila por partido. El jugador 1 y el jugador 2 siguen el orden del cuadro; no
 | `torneo` | Nombre corto del torneo, normalmente la ciudad: `Miami`, `Queen's Club`, `Antalya 32`. Los cuatro Grand Slam van con su nombre: `Australian Open`, `Roland Garros`, `Wimbledon`, `US Open`. El número detrás de la ciudad distingue las semanas de un mismo lugar. |
 | `torneo_nombre_completo` | Nombre del torneo tal como lo publica la fuente, con patrocinador y país: `Miami Open presented by Itaú - Miami, FL, USA`. |
 | `categoria` | Nivel del torneo: `atp-250`, `atp-500`, `atp-masters-1000`, `grand-slam`, `wta-250`, `wta-500`, `wta-1000`, `challenger`, o la categoría ITF (`M15`, `M25`, `W15`, `W35`, `W50`, `W75`, `W100`). |
-| `superficie` | `dura`, `tierra` o `hierba`. |
+| `superficie` | `dura`, `tierra`, `hierba` o `moqueta`. |
 | `fase` | `cuadro principal` o `previa` (qualy). |
 | `ronda` | `Q1`–`Q3` en la previa. En el cuadro principal: `R128`, `R64`, `R32`, `R16`, `QF` (cuartos), `SF` (semifinal), `F` (final). |
 | `jugador_1_id`, `jugador_2_id` | Identificador de cada jugador en TennisSharp. Sus datos están en `jugadores.csv`. |
