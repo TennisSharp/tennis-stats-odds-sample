@@ -78,6 +78,6 @@ Free for personal and research use. Redistribution and commercial use are not al
 
 ## Full dataset
 
-Full dataset: historical snapshot 99 €, historical + 12 monthly updates 249 €.
+Coming in January 2027. Get early access: https://tally.so/r/OQ0PGk
 
 More information: https://tennissharp.com
